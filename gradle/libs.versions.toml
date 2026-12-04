@@ -1,0 +1,10 @@
+[versions]
+spring-boot = "4.2.0"
+
+[libraries]
+org-springframework-boot-spring-boot-dependencies = { group = "org.springframework.boot", name = "spring-boot-dependencies", version.ref = "spring-boot" }
+org-flywaydb-flyway-database-postgresql = { group = "org.flywaydb", name = "flyway-database-postgresql" }
+org-flywaydb-flyway-core = { group = "org.flywaydb", name = "flyway-core" }
+org-postgresql-postgresql = { group = "org.postgresql", name = "postgresql" }
+org-jooq-jooq-codegen = { group = "org.jooq", name = "jooq-codegen" }
+org-testcontainers-testcontainers-postgresql = { group = "org.testcontainers", name = "testcontainers-postgresql" }
