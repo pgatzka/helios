@@ -69,10 +69,6 @@ abstract class GenerateJooqTask : DefaultTask() {
                     )
                     .withGenerate(
                         Generate()
-                            .withPojos(true)
-                            .withPojosAsJavaRecordClasses(true)
-                            .withPojosEqualsAndHashCode(false)
-                            .withPojosToString(false)
                             .withFluentSetters(true)
                             .withGlobalObjectReferences(false)
                     )

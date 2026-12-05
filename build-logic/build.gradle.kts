@@ -13,4 +13,8 @@ dependencies {
     implementation(libs.org.postgresql.postgresql)
     implementation(libs.org.jooq.jooq.codegen)
     implementation(libs.org.testcontainers.testcontainers.postgresql)
+    implementation(fromPlugin(libs.plugins.io.freefair.lombok))
 }
+
+fun fromPlugin(plugin: Provider<PluginDependency>): Provider<String> =
+    plugin.map { "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version}" }

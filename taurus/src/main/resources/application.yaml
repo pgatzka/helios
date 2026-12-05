@@ -1,0 +1,22 @@
+spring:
+  main:
+    banner-mode: off
+  application:
+    name: helios
+  docker:
+    compose:
+      enabled: false
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: always
+logging:
+  pattern:
+    console: >-
+      %cyan(%d{dd.MM.yyyy HH:mm:ss}) %clr(%5p) --- [%boldMagenta(%15.15t)] %cyan(%-40.40logger{36}) : %m %clr(%kvp){magenta,italic}%n%wEx
+  level:
+    root: warn
+    io.github.pgatzka.helios: info
+    org.jooq.impl.DefaultExecuteContext.logVersionSupport: warn
+    org.jooq.Constants: warn

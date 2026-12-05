@@ -1,6 +1,11 @@
 [versions]
 spring-boot = "4.2.0"
 
+[plugins]
+org-springframework-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+io-spring-dependency-management = { id = "io.spring.dependency-management", version = "1.1.7" }
+io-freefair-lombok = { id = "io.freefair.lombok", version = "9.8.3" }
+
 [libraries]
 org-springframework-boot-spring-boot-dependencies = { group = "org.springframework.boot", name = "spring-boot-dependencies", version.ref = "spring-boot" }
 org-flywaydb-flyway-database-postgresql = { group = "org.flywaydb", name = "flyway-database-postgresql" }
@@ -8,3 +13,37 @@ org-flywaydb-flyway-core = { group = "org.flywaydb", name = "flyway-core" }
 org-postgresql-postgresql = { group = "org.postgresql", name = "postgresql" }
 org-jooq-jooq-codegen = { group = "org.jooq", name = "jooq-codegen" }
 org-testcontainers-testcontainers-postgresql = { group = "org.testcontainers", name = "testcontainers-postgresql" }
+org-springframework-boot-spring-boot-starter-batch-jdbc = { group = "org.springframework.boot", name = "spring-boot-starter-batch-jdbc" }
+org-springframework-boot-spring-boot-starter-flyway = { group = "org.springframework.boot", name = "spring-boot-starter-flyway" }
+org-springframework-boot-spring-boot-starter-validation = { group = "org.springframework.boot", name = "spring-boot-starter-validation" }
+org-springframework-boot-spring-boot-starter-jooq = { group = "org.springframework.boot", name = "spring-boot-starter-jooq" }
+org-springframework-boot-spring-boot-docker-compose = { group = "org.springframework.boot", name = "spring-boot-docker-compose" }
+org-springframework-boot-spring-boot-starter-batch-jdbc-test = { group = "org.springframework.boot", name = "spring-boot-starter-batch-jdbc-test" }
+org-springframework-boot-spring-boot-starter-flyway-test = { group = "org.springframework.boot", name = "spring-boot-starter-flyway-test" }
+org-springframework-boot-spring-boot-starter-validation-test = { group = "org.springframework.boot", name = "spring-boot-starter-validation-test" }
+org-springframework-boot-spring-boot-starter-jooq-test = { group = "org.springframework.boot", name = "spring-boot-starter-jooq-test" }
+org-junit-platform-junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
+
+[bundles]
+taurus-implementation = [
+    "org-springframework-boot-spring-boot-starter-batch-jdbc",
+    "org-springframework-boot-spring-boot-starter-jooq",
+    "org-springframework-boot-spring-boot-starter-validation"
+]
+taurus-runtimeOnly = [
+    "org-springframework-boot-spring-boot-starter-flyway",
+    "org-flywaydb-flyway-database-postgresql",
+    "org-postgresql-postgresql"
+]
+taurus-developmentOnly = [
+    "org-springframework-boot-spring-boot-docker-compose"
+]
+taurus-testImplementation = [
+    "org-springframework-boot-spring-boot-starter-batch-jdbc-test",
+    "org-springframework-boot-spring-boot-starter-jooq-test",
+    "org-springframework-boot-spring-boot-starter-validation-test"
+]
+taurus-testRuntimeOnly = [
+    "org-springframework-boot-spring-boot-starter-flyway-test",
+    "org-junit-platform-junit-platform-launcher"
+]

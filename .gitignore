@@ -1,2 +1,6 @@
-/**/build/
-/**/.gradle/
+/.idea/
+/.gradle/
+/build/
+/build-logic/.gradle/
+/build-logic/build/
+/taurus/build/
