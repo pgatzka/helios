@@ -1,4 +1,6 @@
 package io.github.pgatzka.helios.taurus.batch.row;
 
-public record SchemaRow(String name) {
+import org.jspecify.annotations.NonNull;
+
+public record SchemaRow(@NonNull String name) {
 }

@@ -1,8 +1,14 @@
 package io.github.pgatzka.helios.taurus.batch.configuration;
 
+import io.github.pgatzka.helios.taurus.batch.processor.ColumnProcessor;
 import io.github.pgatzka.helios.taurus.batch.processor.SchemaProcessor;
+import io.github.pgatzka.helios.taurus.batch.processor.TableProcessor;
+import io.github.pgatzka.helios.taurus.batch.row.ColumnRow;
 import io.github.pgatzka.helios.taurus.batch.row.SchemaRow;
+import io.github.pgatzka.helios.taurus.batch.row.TableRow;
+import io.github.pgatzka.helios.taurus.domain.dwo.ColumnInfoDWO;
 import io.github.pgatzka.helios.taurus.domain.dwo.SchemaInfoDWO;
+import io.github.pgatzka.helios.taurus.domain.dwo.TableInfoDWO;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.step.Step;
 import org.springframework.batch.core.step.builder.StepBuilder;
@@ -16,13 +22,35 @@ import org.springframework.transaction.PlatformTransactionManager;
 public class StepConfiguration {
 
     @Bean
-    Step loadSchemasStep(JobRepository jobRepository, JdbcCursorItemReader<SchemaRow> schemaReader, SchemaProcessor schemaProcessor, ItemWriter<SchemaInfoDWO> schemaWriter, PlatformTransactionManager transactionManager) {
+    Step loadSchemasStep(JobRepository jobRepository, PlatformTransactionManager transactionManager, JdbcCursorItemReader<SchemaRow> schemaReader, SchemaProcessor schemaProcessor, ItemWriter<SchemaInfoDWO> schemaWriter) {
         return new StepBuilder(jobRepository)
                 .<SchemaRow, SchemaInfoDWO>chunk(500)
                 .transactionManager(transactionManager)
                 .reader(schemaReader)
                 .processor(schemaProcessor)
                 .writer(schemaWriter)
+                .build();
+    }
+
+    @Bean
+    Step loadTablesStep(JobRepository jobRepository, PlatformTransactionManager transactionManager, JdbcCursorItemReader<TableRow> tableReader, TableProcessor tableProcessor, ItemWriter<TableInfoDWO> tableWriter) {
+        return new StepBuilder(jobRepository)
+                .<TableRow, TableInfoDWO>chunk(500)
+                .transactionManager(transactionManager)
+                .reader(tableReader)
+                .processor(tableProcessor)
+                .writer(tableWriter)
+                .build();
+    }
+
+    @Bean
+    Step loadColumnsStep(JobRepository jobRepository, PlatformTransactionManager transactionManager, JdbcCursorItemReader<ColumnRow> columnReader, ColumnProcessor columnProcessor, ItemWriter<ColumnInfoDWO> columnWriter) {
+        return new StepBuilder(jobRepository)
+                .<ColumnRow, ColumnInfoDWO>chunk(500)
+                .transactionManager(transactionManager)
+                .reader(columnReader)
+                .processor(columnProcessor)
+                .writer(columnWriter)
                 .build();
     }
 

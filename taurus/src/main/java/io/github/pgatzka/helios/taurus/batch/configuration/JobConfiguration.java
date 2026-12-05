@@ -12,10 +12,12 @@ import org.springframework.context.annotation.Configuration;
 public class JobConfiguration {
 
     @Bean
-    Job loadJob(JobRepository jobRepository, JobParametersValidator loadJobValidator, Step loadSchemasStep) {
+    Job loadJob(JobRepository jobRepository, JobParametersValidator loadJobValidator, Step loadSchemasStep, Step loadTablesStep, Step loadColumnsStep) {
         return new JobBuilder(jobRepository)
                 .validator(loadJobValidator)
                 .start(loadSchemasStep)
+                .next(loadTablesStep)
+                .next(loadColumnsStep)
                 .build();
     }
 

@@ -39,5 +39,8 @@ public class SchemaInfoService extends DataWriteService<SchemaInfoRecord, Schema
     public Optional<SchemaInfoDRO> findByInfoSourceIdAndName(long infoSourceId, String name) {
         return find(SCHEMA_INFO.INFO_SOURCE_ID.eq(infoSourceId), SCHEMA_INFO.NAME.eq(name));
     }
+    public SchemaInfoDRO getByInfoSourceIdAndName(long infoSourceId, String name) {
+        return get(SCHEMA_INFO.INFO_SOURCE_ID.eq(infoSourceId), SCHEMA_INFO.NAME.eq(name));
+    }
 
 }

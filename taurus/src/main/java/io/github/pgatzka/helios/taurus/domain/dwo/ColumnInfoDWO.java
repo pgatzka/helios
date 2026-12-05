@@ -12,7 +12,6 @@ public record ColumnInfoDWO(
         @NonNull String type,
         boolean nullable,
         @Nullable Integer length,
-        @Nullable Integer precision,
-        int position
+        @Nullable Integer precision
 ) implements DataWriteObject {
 }
