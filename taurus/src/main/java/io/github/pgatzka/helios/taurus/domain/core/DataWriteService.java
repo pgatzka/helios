@@ -41,7 +41,6 @@ public abstract class DataWriteService<R extends UpdatableRecord<R>, DRO extends
     private R update(DWO entry) {
         R record = getRecordById(Objects.requireNonNull(entry.id(), "'id' must not be null"));
         writeUpdate(entry, record);
-        record.store();
         return record;
     }
 

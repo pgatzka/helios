@@ -1,4 +1,4 @@
-CREATE TABLE info_source
+CREATE TABLE public.info_source
 (
     id         BIGINT                   NOT NULL GENERATED ALWAYS AS IDENTITY,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),

@@ -10,7 +10,12 @@ spring:
     job:
       enabled: false
     jdbc:
-      initialize-schema: always
+      initialize-schema: never
+      table-prefix: batch.BATCH_
+  flyway:
+    schemas:
+      - public
+      - batch
 logging:
   pattern:
     console: >-

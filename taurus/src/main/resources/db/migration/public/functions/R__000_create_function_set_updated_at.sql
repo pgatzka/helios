@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION set_updated_at() RETURNS TRIGGER AS
+CREATE OR REPLACE FUNCTION public.set_updated_at() RETURNS TRIGGER AS
 $$
 BEGIN
     new.updated_at = NOW();
