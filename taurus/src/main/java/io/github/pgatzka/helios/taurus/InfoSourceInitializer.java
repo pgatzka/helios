@@ -49,11 +49,11 @@ public class InfoSourceInitializer {
     private static Optional<InfoSourceDWO> toChange(String name, InfoSourceDRO existing, InfoSourceProperties config) {
         boolean enabled = config != null && config.enabled();
         if (existing == null) {
-            return Optional.of(new InfoSourceDWO(null, name, enabled));
+            return Optional.of(new InfoSourceDWO(null, name, enabled, null));
         }
         return existing.enabled() == enabled
                 ? Optional.empty()
-                : Optional.of(new InfoSourceDWO(existing.id(), name, enabled));
+                : Optional.of(new InfoSourceDWO(existing.id(), name, enabled, null));
     }
 
 }

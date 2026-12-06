@@ -18,6 +18,7 @@ public record ColumnInfoDRO(
         @NonNull String type,
         boolean nullable,
         @Nullable Integer length,
-        @Nullable Integer precision
+        @Nullable Integer precision,
+        long jobExecutionId
 ) implements DataReadObject {
 }

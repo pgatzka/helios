@@ -44,7 +44,7 @@ abstract class GenerateJooqTask : DefaultTask() {
         Flyway.configure()
             .dataSource(database.jdbcUrl, database.username, database.password)
             .locations(migrationsDirectory.map { "filesystem:${it.asFile.absolutePath}" }.get())
-            .schemas("public", "batch")
+            .schemas("system", "public", "batch")
             .load()
             .migrate()
     }

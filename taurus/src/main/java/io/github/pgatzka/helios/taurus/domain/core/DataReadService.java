@@ -18,9 +18,23 @@ public abstract class DataReadService<R extends TableRecord<R>, DRO extends Data
 
     protected final Field<Long> idField;
 
-    public List<DRO> findAll() {
-        return mapAll(findAllRecords());
+    public DRO getById(long id) {
+        return findById(id).orElseThrow(() -> new RuntimeException("record with id " + id + " does not exist in table '" + table.getName() + "'"));
     }
+
+    public Optional<DRO> findById(long id) {
+        return dsl.fetchOptional(table, idField.eq(id)).map(this);
+    }
+
+    public List<DRO> findAll() {
+        return dsl.fetch(table).map(this);
+    }
+
+    public List<DRO> findAll(Condition... conditions){
+        return dsl.fetch(table, conditions).map(this);
+    }
+
+    // CHECK AND REFACTOR
 
     protected List<R> findAllRecords() {
         return dsl.fetch(table);
@@ -32,10 +46,6 @@ public abstract class DataReadService<R extends TableRecord<R>, DRO extends Data
 
     protected Optional<R> findRecord(Condition... conditions) {
         return dsl.fetchOptional(table, conditions);
-    }
-
-    protected List<DRO> mapAll(List<R> records) {
-        return records.stream().map(this::map).toList();
     }
 
     protected Optional<R> findRecordById(long id) {

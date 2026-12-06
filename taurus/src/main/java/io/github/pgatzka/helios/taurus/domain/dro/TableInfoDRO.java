@@ -13,6 +13,7 @@ public record TableInfoDRO(
         @NonNull OffsetDateTime updatedAt,
         @NonNull UUID key,
         long schemaInfoId,
-        @NonNull String name
+        @NonNull String name,
+        long jobExecutionId
 ) implements DataReadObject {
 }

@@ -20,3 +20,10 @@ helios:
       on-startup: true
       zone: "Europe/Zurich"
       database: postgresql
+      schemas:
+        '[*]':
+          tables:
+            '[*]':
+              columns:
+                id:
+                  ignore: true

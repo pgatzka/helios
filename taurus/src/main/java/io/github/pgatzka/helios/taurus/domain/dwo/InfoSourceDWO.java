@@ -8,6 +8,7 @@ import org.jspecify.annotations.Nullable;
 public record InfoSourceDWO(
         @Nullable Long id,
         @NonNull String name,
-        boolean enabled
+        boolean enabled,
+        @Nullable Long jobExecutionId
 ) implements DataWriteObject {
 }

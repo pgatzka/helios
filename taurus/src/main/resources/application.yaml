@@ -14,14 +14,16 @@ spring:
       table-prefix: batch.BATCH_
   flyway:
     schemas:
+      - system
       - public
       - batch
 logging:
   pattern:
-    console: >-
-      %cyan(%d{dd.MM.yyyy HH:mm:ss}) %clr(%5p) --- [%boldMagenta(%15.15t)] %cyan(%-40.40logger{36}) : %m %clr(%kvp){magenta,italic}%n%wEx
+    console: "%cyan(%d{dd.MM.yyyy HH:mm:ss}) %clr(%5p) --- [%boldMagenta(%15.15t)] %cyan(%-40.40logger{36}) : %replace(%replace(%p){'^(?!DEBUG$|TRACE$).+',''}){'DEBUG|TRACE','\u001B[90m'}%(%m)\u001B[0m%replace(%kvp){'(?s).+',' ['}%clr(%kvp){magenta,italic}%replace(%kvp){'(?s).+',']'}%n%wEx"
   level:
     root: warn
     io.github.pgatzka.helios: info
     org.jooq.impl.DefaultExecuteContext.logVersionSupport: warn
     org.jooq.Constants: warn
+    org.springframework.batch.core.step.AbstractStep: warn
+    org.springframework.batch.core.launch.support.TaskExecutorJobLauncher: warn

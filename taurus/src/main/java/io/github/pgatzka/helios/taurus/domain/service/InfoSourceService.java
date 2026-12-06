@@ -29,11 +29,13 @@ public class InfoSourceService extends DataWriteService<InfoSourceRecord, InfoSo
     protected void writeInsert(InfoSourceDWO entry, InfoSourceRecord record) {
         record.setName(entry.name());
         record.setEnabled(entry.enabled());
+        record.setJobExecutionId(entry.jobExecutionId());
     }
 
     @Override
     protected void writeUpdate(InfoSourceDWO entry, InfoSourceRecord record) {
         record.setEnabled(entry.enabled());
+        record.setJobExecutionId(entry.jobExecutionId());
     }
 
     public boolean existsByName(String name) {

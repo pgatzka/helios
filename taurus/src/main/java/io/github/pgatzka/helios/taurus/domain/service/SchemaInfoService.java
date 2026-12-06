@@ -8,6 +8,7 @@ import org.jooq.generated.tables.records.SchemaInfoRecord;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.jooq.generated.tables.SchemaInfoTable.SCHEMA_INFO;
@@ -29,18 +30,24 @@ public class SchemaInfoService extends DataWriteService<SchemaInfoRecord, Schema
     protected void writeInsert(SchemaInfoDWO entry, SchemaInfoRecord record) {
         record.setInfoSourceId(entry.infoSourceId());
         record.setName(entry.name());
+        record.setJobExecutionId(entry.jobExecutionId());
     }
 
     @Override
     protected void writeUpdate(SchemaInfoDWO entry, SchemaInfoRecord record) {
-        // nothing to update
+        record.setJobExecutionId(entry.jobExecutionId());
     }
 
     public Optional<SchemaInfoDRO> findByInfoSourceIdAndName(long infoSourceId, String name) {
         return find(SCHEMA_INFO.INFO_SOURCE_ID.eq(infoSourceId), SCHEMA_INFO.NAME.eq(name));
     }
+
     public SchemaInfoDRO getByInfoSourceIdAndName(long infoSourceId, String name) {
         return get(SCHEMA_INFO.INFO_SOURCE_ID.eq(infoSourceId), SCHEMA_INFO.NAME.eq(name));
+    }
+
+    public List<SchemaInfoDRO> findAllByInfoSourceId(long infoSourceId){
+        return findAll(SCHEMA_INFO.INFO_SOURCE_ID.eq(infoSourceId));
     }
 
 }

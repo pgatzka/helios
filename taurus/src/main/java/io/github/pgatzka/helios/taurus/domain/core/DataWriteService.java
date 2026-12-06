@@ -6,6 +6,7 @@ import org.jooq.TableField;
 import org.jooq.UpdatableRecord;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
@@ -45,5 +46,9 @@ public abstract class DataWriteService<R extends UpdatableRecord<R>, DRO extends
     }
 
     protected abstract void writeUpdate(DWO entry, R record);
+
+    public int deleteByIds(Collection<Long> ids){
+        return dsl.deleteFrom(table).where(idField.in(ids)).execute();
+    }
 
 }

@@ -7,6 +7,8 @@ import org.jooq.DSLContext;
 import org.jooq.generated.tables.records.ColumnInfoRecord;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 import static org.jooq.generated.tables.ColumnInfoTable.COLUMN_INFO;
@@ -31,6 +33,7 @@ public class ColumnInfoService extends DataWriteService<ColumnInfoRecord, Column
         record.setNullable(entry.nullable());
         record.setLength(entry.length());
         record.setPrecision(entry.precision());
+        record.setJobExecutionId(entry.jobExecutionId());
     }
 
     @Override
@@ -39,10 +42,15 @@ public class ColumnInfoService extends DataWriteService<ColumnInfoRecord, Column
         record.setNullable(entry.nullable());
         record.setLength(entry.length());
         record.setPrecision(entry.precision());
+        record.setJobExecutionId(entry.jobExecutionId());
     }
 
     public Optional<ColumnInfoDRO> findByTableInfoIdAndName(long tableInfoId, String name){
         return find(COLUMN_INFO.TABLE_INFO_ID.eq(tableInfoId), COLUMN_INFO.NAME.eq(name));
+    }
+
+    public List<ColumnInfoDRO> findAllByTableInfoIds(Collection<Long> tableInfoIds){
+        return findAll(COLUMN_INFO.TABLE_INFO_ID.in(tableInfoIds));
     }
 
 }

@@ -8,6 +8,7 @@ import org.jspecify.annotations.Nullable;
 public record SchemaInfoDWO(
         @Nullable Long id,
         long infoSourceId,
-        @NonNull String name
+        @NonNull String name,
+        long jobExecutionId
 ) implements DataWriteObject {
 }
